@@ -1,0 +1,730 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Fatiha Ultimate Word-By-Word Magenta Exam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        magenta: {
+                            50: '#fdf4f9',
+                            100: '#fae8f3',
+                            200: '#f5d1e6',
+                            300: '#eba3cf',
+                            400: '#dd6cb0',
+                            500: '#ca4393',
+                            600: '#ab2d76',
+                            700: '#8f2060',
+                            800: '#771b50',
+                            900: '#500e33',
+                            950: '#33031e',
+                        },
+                        sand: {
+                            50: '#fdfbf7',
+                            100: '#fcf8f2',
+                            200: '#f5ebe0',
+                            300: '#e3d5ca',
+                            800: '#4a3f35',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Automatically styles typed text in inputs to be bold and uppercase */
+        .bold-quiz-input {
+            font-weight: 800 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em;
+        }
+        /* Progress bar fluid animation */
+        .progress-bar-fill {
+            transition: width 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-sand-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+    <header class="bg-magenta-950 text-white shadow-md sticky top-0 z-50 border-b border-magenta-900">
+        <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-magenta-900 p-2.5 rounded-xl text-pink-300 border border-magenta-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-md sm:text-lg font-bold tracking-tight">Al-Fatiha Ultimate Exam</h1>
+                    <p class="text-[10px] sm:text-xs text-pink-200">The Grand Word-by-Word Active Recall Module</p>
+                </div>
+            </div>
+            <div class="text-[10px] bg-magenta-900 px-3 py-1.5 rounded-lg text-pink-300 font-mono font-bold border border-magenta-800">
+                Multi-Section
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-3xl w-full mx-auto p-4 flex flex-col justify-center">
+
+        <div id="start-screen" class="bg-white rounded-2xl shadow-sm border border-sand-200 p-6 md:p-8 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-5xl">📖</span>
+                <h2 class="text-2xl font-black text-magenta-950">Active Recall & Grammar Exam</h2>
+                <p class="text-sm text-slate-500 max-w-lg mx-auto">Welcome to the complete diagnostic evaluation tool based on our notes. This extensive test systematically reviews every word and suffix of Surah Al-Fatiha.</p>
+            </div>
+
+            <div class="bg-magenta-50 rounded-xl p-5 border border-magenta-100 space-y-3 text-sm">
+                <h3 class="font-bold text-magenta-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-magenta-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Exam Guidelines & Structure
+                </h3>
+                <ul class="space-y-2.5 text-slate-700 pl-5 list-disc">
+                    <li><strong>Progressive Themed Sections:</strong> You will complete 4 main typed sections (Arabic to English, English to Arabic, Grammar Components, and Phrase completions) followed by an interactive Match-Up finale!</li>
+                    <li><strong>Bold Auto-Uppercase Inputs:</strong> Typed inputs automatically display in bold capital letters for clear visual presentation.</li>
+                    <li><strong>Encouraging Feedback:</strong> Tailored support checks help us stay connected and motivated through every question.</li>
+                    <li><strong>Smart Grading Integration:</strong> Slight variations in punctuation and dashes are automatically handled to ensure your progress flows effortlessly.</li>
+                </ul>
+            </div>
+
+            <div class="flex items-center justify-between p-3.5 bg-sand-100 rounded-xl text-xs">
+                <span class="text-slate-600 font-bold">Synthesized Audio Feedback:</span>
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="px-3 py-1.5 bg-magenta-800 text-white rounded-lg font-bold hover:bg-magenta-900 transition-all shadow-sm">
+                    🔊 ENABLED
+                </button>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full py-4 bg-magenta-800 hover:bg-magenta-900 text-white font-extrabold rounded-xl text-base transition-all shadow-md transform hover:-translate-y-0.5 border border-magenta-700">
+                Begin Extensive Exam
+            </button>
+        </div>
+
+        <div id="quiz-screen" class="bg-white rounded-2xl shadow-sm border border-sand-200 p-6 md:p-8 space-y-6 hidden">
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-[10px] sm:text-xs text-slate-500 font-bold">
+                    <span id="question-progress-label">QUESTION 1 OF 41</span>
+                    <span id="section-badge" class="px-2.5 py-1 bg-magenta-100 text-magenta-900 rounded-full text-[10px] tracking-wider uppercase font-black">Section: Arabic To English</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="progress-bar-fill bg-magenta-800 h-full w-0"></div>
+                </div>
+            </div>
+
+            <div class="bg-sand-50/50 rounded-xl p-6 border border-sand-200 text-center space-y-3">
+                <p id="question-instruction" class="text-xs uppercase tracking-wider text-slate-400 font-black">Translate the following segment:</p>
+                <h3 id="question-prompt" class="text-3xl font-serif font-black text-magenta-950">Bi</h3>
+                <p id="question-context" class="text-xs text-slate-500 italic max-w-md mx-auto"></p>
+            </div>
+
+            <div class="space-y-3" id="answer-container-block">
+                <label for="answer-input" class="block text-xs font-bold text-slate-500 uppercase">Your Response:</label>
+                <div class="relative">
+                    <input type="text" id="answer-input" onkeydown="handleKeyPress(event)" placeholder="TYPE YOUR ANSWER HERE..." class="bold-quiz-input w-full p-4 pr-12 text-lg bg-sand-50 border-2 border-sand-300 rounded-xl text-magenta-900 focus:outline-none focus:border-magenta-800 transition-all">
+                    <div class="absolute right-4 top-4 text-magenta-800">
+                        <svg class="w-6 h-6 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3" id="action-controls-block">
+                <button id="hint-btn" onclick="revealHint()" class="flex-1 py-3 bg-white border border-sand-300 text-slate-700 font-bold rounded-xl text-sm hover:bg-sand-100 transition-all">
+                    💡 Get a Hint (-50% score)
+                </button>
+                <button id="submit-btn" onclick="submitAnswer()" class="flex-1 py-3 bg-magenta-800 hover:bg-magenta-900 text-white font-extrabold rounded-xl text-sm transition-all shadow-sm">
+                    Submit & Grade Answer
+                </button>
+            </div>
+
+            <div id="hint-box" class="p-4 bg-amber-50 border border-amber-100 rounded-xl text-xs text-amber-900 hidden">
+                <strong>Hint:</strong> <span id="hint-text"></span>
+            </div>
+
+            <div id="feedback-box" class="p-4 rounded-xl border text-sm hidden">
+                <div class="flex items-start gap-3">
+                    <span id="feedback-icon" class="text-xl"></span>
+                    <div class="space-y-1 flex-1">
+                        <h4 id="feedback-title" class="font-extrabold text-base">Feedback</h4>
+                        <p id="feedback-body" class="text-xs"></p>
+                    </div>
+                </div>
+                <button id="continue-btn" onclick="advanceQuestion()" class="w-full mt-4 py-3 bg-slate-800 text-white text-xs font-bold rounded-xl hover:bg-slate-950 transition-all focus:ring-2 focus:ring-offset-2 focus:ring-slate-800">
+                    Continue to Next Question &gt;
+                </button>
+            </div>
+        </div>
+
+        <div id="matching-screen" class="bg-white rounded-2xl shadow-sm border border-sand-200 p-6 md:p-8 space-y-6 hidden">
+            <div class="text-center space-y-1">
+                <span class="px-2.5 py-1 bg-magenta-100 text-magenta-900 rounded-full text-[10px] tracking-wider uppercase font-black">Interactive Phase 5: The Match-Up Board</span>
+                <h3 class="text-2xl font-black text-magenta-950">Pair Terms with Meanings</h3>
+                <p class="text-xs text-slate-500">Tap an Arabic word on the left, then select its matching English meaning on the right to clear it!</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+                <div class="space-y-2.5" id="match-arabic-col">
+                    </div>
+                <div class="space-y-2.5" id="match-english-col">
+                    </div>
+            </div>
+
+            <div class="p-4 bg-magenta-50 border border-magenta-100 rounded-xl text-xs text-magenta-900 flex justify-between items-center">
+                <span>Completed Matches: <strong id="match-completed-count">0</strong> of 6</span>
+                <span id="matching-feedback-hint" class="font-bold">Match them up to proceed!</span>
+            </div>
+
+            <button id="matching-next-btn" onclick="advanceFromMatching()" class="w-full py-4 bg-slate-400 text-white font-extrabold rounded-xl text-sm cursor-not-allowed transition-all" disabled>
+                Complete Board to Continue
+            </button>
+        </div>
+
+        <div id="results-screen" class="bg-white rounded-2xl shadow-sm border border-sand-200 p-6 md:p-8 space-y-6 hidden">
+            <div class="text-center space-y-2">
+                <span class="text-5xl">🏆</span>
+                <h2 class="text-2xl font-extrabold text-magenta-950">Exam Complete!</h2>
+                <p class="text-xs text-slate-500 font-medium">Review our collective word-by-word Al-Fatiha scorecard.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-sand-100 p-5 rounded-xl text-center">
+                    <span class="block text-xs font-bold text-slate-400 uppercase">Final Score</span>
+                    <span id="final-percentage" class="text-4xl font-black text-magenta-900">85%</span>
+                </div>
+                <div class="bg-sand-100 p-5 rounded-xl text-center">
+                    <span class="block text-xs font-bold text-slate-400 uppercase">Points Earned</span>
+                    <span id="final-fraction" class="text-4xl font-black text-magenta-900">35 / 46</span>
+                </div>
+            </div>
+
+            <div class="bg-magenta-50 border border-magenta-100 rounded-xl p-4 text-center">
+                <p id="performance-assessment" class="text-magenta-950 font-black text-sm"></p>
+            </div>
+
+            <div id="review-section" class="space-y-3">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Incorrect Answer Review:</h3>
+                <div id="review-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                    </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button onclick="startQuiz()" class="flex-1 py-3 bg-magenta-800 hover:bg-magenta-900 text-white font-bold rounded-xl text-sm transition-all shadow">
+                    Retake Full Exam
+                </button>
+                <button onclick="location.reload()" class="flex-1 py-3 bg-white border border-sand-300 text-slate-700 font-bold rounded-xl text-sm hover:bg-sand-100 transition-all">
+                    Reset App
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-sand-100 border-t border-sand-200 py-5 mt-8 text-center text-xs text-slate-500">
+        <p>Al-Fatiha Active Recall System • Formatted specifically to our study notes.</p>
+    </footer>
+
+    <script>
+        // Highly extensive structured bank divided into exact learning phases.
+        const sectionsData = {
+            "Phase 1: Arabic to English": [
+                { prompt: "Bi", instruction: "What does this prefix particle mean?", context: "Found in 'Bi-Ismi'", acceptable: ["IN", "WITH"], hint: "Usually a simple preposition.", section: "Phase 1: Arabic to English" },
+                { prompt: "Ismi", instruction: "Translate the following noun:", context: "Found in 'Bi-Ismi'", acceptable: ["NAME"], hint: "Refers to designation or identity.", section: "Phase 1: Arabic to English" },
+                { prompt: "Ar-Rahman", instruction: "What is this divine attribute?", context: "Verse 1 & 3", acceptable: ["MOST MERCIFUL"], hint: "Replaced 'The Entirely Merciful' with this translation in our notes.", section: "Phase 1: Arabic to English" },
+                { prompt: "Ar-Raheem", instruction: "What is this divine attribute?", context: "Verse 1 & 3", acceptable: ["MOST GRACIOUS"], hint: "Replaced 'The Especially Merciful' with this translation in our notes.", section: "Phase 1: Arabic to English" },
+                { prompt: "Al-hamdu", instruction: "Translate this phrase:", context: "Verse 2", acceptable: ["ALL PRAISE", "THE PRAISE"], hint: "Includes 'Al' + 'Hamdu'.", section: "Phase 1: Arabic to English" },
+                { prompt: "Hamdu", instruction: "Translate this noun:", context: "Found in 'Al-hamdu'", acceptable: ["PRAISE"], hint: "Core word of praise.", section: "Phase 1: Arabic to English" },
+                { prompt: "Rabb", instruction: "What does this core title mean?", context: "Verse 2", acceptable: ["LORD", "SUSTAINER", "MASTER"], hint: "Sustainer and Caretaker.", section: "Phase 1: Arabic to English" },
+                { prompt: "Al-'Ālamīn", instruction: "Translate this plural noun:", context: "Verse 2", acceptable: ["ALL, THE WORLDS", "ALL, THE WORLDS (ALL CREATIONS)", "THE WORLDS (ALL CREATIONS)", "THE WORLDS", "ALL THE WORLDS", "ALL CREATIONS"], hint: "Represents all created dimensions.", section: "Phase 1: Arabic to English" },
+                { prompt: "Māliki", instruction: "Translate this noun title:", context: "Verse 4", acceptable: ["MASTER", "OWNER", "KING"], hint: "Refers to sovereign authority.", section: "Phase 1: Arabic to English" },
+                { prompt: "Yawm", instruction: "Translate this noun:", context: "Verse 4", acceptable: ["DAY"], hint: "A specific measure of time.", section: "Phase 1: Arabic to English" },
+                { prompt: "Ad-Deen", instruction: "Translate this word:", context: "Verse 4", acceptable: ["JUDGMENT", "RECKONING", "RELIGION"], hint: "Reckoning or ultimate system.", section: "Phase 1: Arabic to English" },
+                { prompt: "Eyyāka", instruction: "Translate this focal pronoun:", context: "Verse 5", acceptable: ["YOU ALONE", "YOU ONLY"], hint: "Specifies exclusivity.", section: "Phase 1: Arabic to English" },
+                { prompt: "budu", instruction: "Translate this verb stem:", context: "Root of 'na'budu'", acceptable: ["WORSHIP"], hint: "Relates to devotion and submission.", section: "Phase 1: Arabic to English" },
+                { prompt: "Wa", instruction: "Translate this conjunction:", context: "Verse 5 & 7", acceptable: ["AND"], hint: "Simple coordinator.", section: "Phase 1: Arabic to English" },
+                { prompt: "sta'een", instruction: "Translate this verb stem:", context: "Root of 'nasta'een'", acceptable: ["WE SEEK HELP", "SEEK HELP", "SEEKING HELP"], hint: "Asking for support or assistance.", section: "Phase 1: Arabic to English" },
+                { prompt: "Ehdee", instruction: "Translate this imperative verb:", context: "Root of 'Ehdina'", acceptable: ["GUIDE"], hint: "A supplication asking to show the way.", section: "Phase 1: Arabic to English" },
+                { prompt: "Sirāt", instruction: "Translate this noun:", context: "Verse 6 & 7", acceptable: ["PATH", "WAY"], hint: "Course of movement.", section: "Phase 1: Arabic to English" },
+                { prompt: "Mustaqeem", instruction: "Translate this adjective:", context: "Verse 6", acceptable: ["STRAIGHT", "UPRIGHT"], hint: "Describing a path with no curves.", section: "Phase 1: Arabic to English" },
+                { prompt: "Latheena", instruction: "Translate this relative pronoun:", context: "Verse 7", acceptable: ["THOSE WHO"], hint: "Points to a collective group.", section: "Phase 1: Arabic to English" },
+                { prompt: "An'am", instruction: "Translate this verb stem:", context: "Root of 'An’am’ta'", acceptable: ["BESTOWED BLESSINGS", "FAVORED"], hint: "Shower of grace.", section: "Phase 1: Arabic to English" },
+                { prompt: "Ghayri", instruction: "Translate this particle:", context: "Verse 7", acceptable: ["NOT", "OTHER THAN", "NOT / OTHER THAN", "NOT/OTHER THAN"], hint: "Excluding or differentiating.", section: "Phase 1: Arabic to English" },
+                { prompt: "Al-Maghdūbi", instruction: "Translate this passive participle phrase:", context: "Verse 7", acceptable: ["THOSE WHO EARNED ANGER", "THOSE EARNING ANGER"], hint: "Refers to those receiving wrath.", section: "Phase 1: Arabic to English" },
+                { prompt: "Lā", instruction: "Translate this particle:", context: "Verse 7", acceptable: ["NOT", "NO", "NOT / NO", "NOT/NO"], hint: "Simple negation.", section: "Phase 1: Arabic to English" },
+                { prompt: "Ad-Daleen", instruction: "Translate this plural participle:", context: "Verse 7", acceptable: ["THOSE WHO WENT ASTRAY", "THOSE GOING ASTRAY"], hint: "Those who wandered away.", section: "Phase 1: Arabic to English" }
+            ],
+            "Phase 2: English to Arabic": [
+                { prompt: "Master", instruction: "Translate to transliterated Arabic:", context: "Found in Verse 4", acceptable: ["MALIKI", "MAALIKI"], hint: "Starts with M.", section: "Phase 2: English to Arabic" },
+                { prompt: "Lord", instruction: "Translate to transliterated Arabic:", context: "Found in Verse 2", acceptable: ["RABB"], hint: "Double letter word.", section: "Phase 2: English to Arabic" },
+                { prompt: "Day", instruction: "Translate to transliterated Arabic:", context: "Found in Verse 4", acceptable: ["YAWM"], hint: "Starts with Y.", section: "Phase 2: English to Arabic" },
+                { prompt: "Path", instruction: "Translate to transliterated Arabic:", context: "Found in Verse 6", acceptable: ["SIRAT", "AS-SIRAT"], hint: "Starts with S.", section: "Phase 2: English to Arabic" },
+                { prompt: "Worship", instruction: "Translate to transliterated Arabic verb stem:", context: "Found in 'na'budu'", acceptable: ["BUDU"], hint: "Four letter verb root.", section: "Phase 2: English to Arabic" },
+                { prompt: "Those who earned anger", instruction: "Translate to transliterated Arabic:", context: "Found in Verse 7", acceptable: ["AL-MAGHDOOBI", "AL-MAGHDUBI", "MAGHDUBI"], hint: "Starts with Al-M.", section: "Phase 2: English to Arabic" },
+                { prompt: "Those who went astray", instruction: "Translate to transliterated Arabic:", context: "Found in Verse 7", acceptable: ["AD-DALEEN", "DALEEN", "ADDALEEN"], hint: "Starts with Ad-D.", section: "Phase 2: English to Arabic" },
+                { prompt: "Not / Other than", instruction: "Translate to transliterated Arabic:", context: "Found in Verse 7", acceptable: ["GHAYRI", "GHAIRI", "GHAYR"], hint: "Starts with Gh.", section: "Phase 2: English to Arabic" }
+            ],
+            "Phase 3: Grammar & Particles": [
+                { prompt: "Ta", instruction: "What is the meaning of this pronoun suffix?", context: "As in 'An’am’ta'", acceptable: ["YOU/YOUR", "YOU", "YOUR"], hint: "Second person singular.", section: "Phase 3: Grammar Components" },
+                { prompt: "Na", instruction: "What is the meaning of this prefix / pronoun suffix?", context: "As in 'na'budu' or 'Ehdina'", acceptable: ["WE", "US", "WE / US", "WE/US"], hint: "First person plural.", section: "Phase 3: Grammar Components" },
+                { prompt: "Al", instruction: "What is the complete meaning of this definite article prefix?", context: "As in 'Al-hamdu'", acceptable: ["THOSE / THE / ALL", "THOSE/THE/ALL", "THE", "ALL", "THOSE"], hint: "Multi-definition definiteness marker.", section: "Phase 3: Grammar Components" },
+                { prompt: "Lil", instruction: "What is the meaning of this prefix particle?", context: "As in 'Lil-lahee'", acceptable: ["BELONGS TO", "FOR", "TO"], hint: "Possessive marker.", section: "Phase 3: Grammar Components" }
+            ],
+            "Phase 4: Fill-in-the-Blank Context": [
+                { prompt: "Bi-Ismi [___________] Ar-Raheem", instruction: "Fill in the missing transliterated attribute word from Verse 1:", context: "Sentence completion", acceptable: ["AR-RAHMAN", "ARRAHMAN", "RAHMAN"], hint: "Translates to 'Most Merciful'.", section: "Phase 4: Phrase Completions" },
+                { prompt: "Al-hamdu Lil-lahee Rabb [___________]", instruction: "Fill in the missing transliterated plural noun from Verse 2:", context: "Sentence completion", acceptable: ["AL-ALAMIN", "AL-AALAMEEN", "ALALAMIN", "AL-'ALAMIN"], hint: "Translates to 'All the worlds'.", section: "Phase 4: Phrase Completions" },
+                { prompt: "Eyyāka na'budu wa eyyāka [___________]", instruction: "Fill in the missing transliterated verb phrase from Verse 5:", context: "Sentence completion", acceptable: ["NASTA'EEN", "NASTAEEN", "NASTA-EEN"], hint: "Translates to 'We seek help'.", section: "Phase 4: Phrase Completions" },
+                { prompt: "An’am’ta [___________]", instruction: "Fill in the missing transliterated phrase from Verse 7:", context: "Sentence completion", acceptable: ["'ALAYHIM", "ALAYHIM", "ALAIHIM"], hint: "Translates to 'Upon them'.", section: "Phase 4: Phrase Completions" }
+            ]
+        };
+
+        // Complete 12-item raw vocabulary database for matching generator
+        const matchPool = [
+            { ar: "Bi", en: "In" },
+            { ar: "Ismi", en: "Name" },
+            { ar: "Rabb", en: "Lord" },
+            { ar: "Yawm", en: "Day" },
+            { ar: "Wa", en: "And" },
+            { ar: "Lā", en: "Not / No" },
+            { ar: "Ghayri", en: "Not / Other than" },
+            { ar: "Sirāt", en: "path" },
+            { ar: "Mustaqeem", en: "straight" },
+            { ar: "Māliki", en: "Master" },
+            { ar: "Ar-Rahman", en: "Most Merciful" },
+            { ar: "Ar-Raheem", en: "Most Gracious" }
+        ];
+
+        // Active State variables
+        let soundEnabled = true;
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let correctCount = 0;
+        let usedHintForCurrent = false;
+        let incorrectAnswersLog = [];
+
+        // Matching Phase state
+        let matchingCompletedCount = 0;
+        let selectedArabic = null;
+        let selectedEnglish = null;
+        const matchingPairsToWin = 6;
+        let activeArabicSet = [];
+        let activeEnglishSet = [];
+        let clearedArabic = new Set();
+        let clearedEnglish = new Set();
+
+        // Audio System (Web Audio API Synthesizer)
+        function playChime(isCorrect) {
+            if (!soundEnabled) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                if (isCorrect) {
+                    // Uplifting major chord chime
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gainNode = ctx.createGain();
+                    
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc1.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+                    
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(329.63, ctx.currentTime); // E4
+                    osc2.frequency.setValueAtTime(523.25, ctx.currentTime + 0.1); // C5
+
+                    gainNode.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                    
+                    osc1.connect(gainNode);
+                    osc2.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+                    
+                    osc1.start();
+                    osc2.start();
+                    osc1.stop(ctx.currentTime + 0.5);
+                    osc2.stop(ctx.currentTime + 0.5);
+                } else {
+                    // Dissonant descending buzzer sound
+                    const osc = ctx.createOscillator();
+                    const gainNode = ctx.createGain();
+                    
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime); // A3
+                    osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.25); // Slur down
+
+                    gainNode.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    
+                    osc.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+                    
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                }
+            } catch (e) {
+                console.warn("Audio Context blocked:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            if (soundEnabled) {
+                btn.textContent = "🔊 ENABLED";
+                btn.className = "px-3 py-1.5 bg-magenta-800 text-white rounded-lg font-bold hover:bg-magenta-900 transition-all shadow-sm";
+            } else {
+                btn.textContent = "🔇 MUTED";
+                btn.className = "px-3 py-1.5 bg-slate-400 text-white rounded-lg font-bold hover:bg-slate-500 transition-all shadow-sm";
+            }
+        }
+
+        // Shuffle utility
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+
+        // Initialize and start quiz
+        function startQuiz() {
+            correctCount = 0;
+            currentIndex = 0;
+            incorrectAnswersLog = [];
+            
+            activeQuestions = [];
+            
+            // Phase 1 Setup (Arabic to English)
+            const p1 = [...sectionsData["Phase 1: Arabic to English"]];
+            shuffle(p1);
+            activeQuestions = activeQuestions.concat(p1);
+
+            // Phase 2 Setup (English to Arabic)
+            const p2 = [...sectionsData["Phase 2: English to Arabic"]];
+            shuffle(p2);
+            activeQuestions = activeQuestions.concat(p2);
+
+            // Phase 3 Setup (Grammar Components)
+            const p3 = [...sectionsData["Phase 3: Grammar & Particles"]];
+            shuffle(p3);
+            activeQuestions = activeQuestions.concat(p3);
+
+            // Phase 4 Setup (Phrase Completions)
+            const p4 = [...sectionsData["Phase 4: Fill-in-the-Blank Context"]];
+            shuffle(p4);
+            activeQuestions = activeQuestions.concat(p4);
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('matching-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            usedHintForCurrent = false;
+            
+            // Hide overlays & hints
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('feedback-box').classList.add('hidden');
+            
+            // Enable controls
+            document.getElementById('answer-input').disabled = false;
+            document.getElementById('answer-input').value = '';
+            document.getElementById('hint-btn').disabled = false;
+            document.getElementById('submit-btn').disabled = false;
+
+            const q = activeQuestions[currentIndex];
+
+            // Progress labels
+            const totalQuestionsLength = activeQuestions.length + 1;
+            document.getElementById('question-progress-label').textContent = `QUESTION ${currentIndex + 1} OF ${totalQuestionsLength}`;
+            document.getElementById('section-badge').textContent = `${q.section}`;
+            
+            // Percentage Bar calculation
+            const percent = (currentIndex / totalQuestionsLength) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Prompt variables
+            document.getElementById('question-instruction').textContent = q.instruction;
+            document.getElementById('question-prompt').textContent = q.prompt;
+            document.getElementById('question-context').textContent = q.context ? `(${q.context})` : "";
+            document.getElementById('hint-text').textContent = q.hint;
+
+            // Auto-focus input
+            setTimeout(() => {
+                document.getElementById('answer-input').focus();
+            }, 50);
+        }
+
+        function revealHint() {
+            usedHintForCurrent = true;
+            document.getElementById('hint-box').classList.remove('hidden');
+            document.getElementById('hint-btn').disabled = true;
+        }
+
+        function normalizeString(str) {
+            return str.toUpperCase()
+                      .trim()
+                      .replace(/['’āūīāōǎă‘-]/g, "") 
+                      .replace(/\s+/g, " ") 
+                      .replace(/[^A-Z0-9 ]/g, ""); 
+        }
+
+        function submitAnswer() {
+            const inputVal = document.getElementById('answer-input').value;
+            if (!inputVal.trim()) return;
+
+            const q = activeQuestions[currentIndex];
+            const normalizedInput = normalizeString(inputVal);
+            
+            const isCorrect = q.acceptable.some(ans => {
+                return normalizeString(ans) === normalizedInput;
+            });
+
+            // Lock controls
+            document.getElementById('answer-input').disabled = true;
+            document.getElementById('hint-btn').disabled = true;
+            document.getElementById('submit-btn').disabled = true;
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackBody = document.getElementById('feedback-body');
+
+            feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                playChime(true);
+                const pointsEarned = usedHintForCurrent ? 0.5 : 1;
+                correctCount += pointsEarned;
+                
+                // Correct styling: Bright Green
+                feedbackBox.className = "p-5 rounded-xl border-2 border-green-600 bg-green-500 text-white text-sm";
+                feedbackIcon.textContent = "🌟";
+                feedbackTitle.textContent = "Good job! May Allah reward us.";
+                feedbackBody.textContent = `"${inputVal.toUpperCase()}" is correct according to our notes.`;
+            } else {
+                playChime(false);
+                incorrectAnswersLog.push({
+                    prompt: q.prompt,
+                    yourAnswer: inputVal,
+                    correctAnswers: q.acceptable.join(" or ")
+                });
+
+                // Incorrect styling: Bright Red
+                feedbackBox.className = "p-5 rounded-xl border-2 border-red-600 bg-red-500 text-white text-sm";
+                feedbackIcon.textContent = "❤️";
+                feedbackTitle.textContent = "Awww man, it's okay! May Allah reward us for trying, we'll get it next time!";
+                feedbackBody.textContent = `Correct response: "${q.acceptable[0]}". Your response was "${inputVal.toUpperCase()}".`;
+            }
+
+            setTimeout(() => {
+                document.getElementById('continue-btn').focus();
+            }, 50);
+        }
+
+        function advanceQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                startMatchingPhase();
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                const submitBtn = document.getElementById('submit-btn');
+                const feedbackBox = document.getElementById('feedback-box');
+                
+                if (!feedbackBox.classList.contains('hidden')) {
+                    advanceQuestion();
+                } else if (!submitBtn.disabled) {
+                    submitAnswer();
+                }
+            }
+        }
+
+        // --- PHASE 5: THE INTERACTIVE MATCH-UP BOARD GAME ---
+        function startMatchingPhase() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('matching-screen').classList.remove('hidden');
+            
+            matchingCompletedCount = 0;
+            clearedArabic.clear();
+            clearedEnglish.clear();
+            selectedArabic = null;
+            selectedEnglish = null;
+            
+            const pool = [...matchPool];
+            shuffle(pool);
+            const selection = pool.slice(0, 6);
+            
+            activeArabicSet = selection.map(item => ({ val: item.ar, id: item.ar, match: item.en }));
+            activeEnglishSet = selection.map(item => ({ val: item.en, id: item.en, match: item.ar }));
+            
+            shuffle(activeArabicSet);
+            shuffle(activeEnglishSet);
+            
+            renderMatchingBoard();
+        }
+
+        function renderMatchingBoard() {
+            document.getElementById('match-completed-count').textContent = matchingCompletedCount;
+            
+            const arabicCol = document.getElementById('match-arabic-col');
+            const englishCol = document.getElementById('match-english-col');
+            
+            arabicCol.innerHTML = '';
+            englishCol.innerHTML = '';
+            
+            activeArabicSet.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `w-full p-4 rounded-xl text-sm font-serif font-black border transition-all text-center ${getMatchItemClass(item.id, 'ar')}`;
+                btn.textContent = item.val;
+                if (!clearedArabic.has(item.id)) {
+                    btn.onclick = () => selectArabicItem(item);
+                } else {
+                    btn.disabled = true;
+                }
+                arabicCol.appendChild(btn);
+            });
+            
+            activeEnglishSet.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `w-full p-4 rounded-xl text-xs font-bold border transition-all text-center ${getMatchItemClass(item.id, 'en')}`;
+                btn.textContent = item.val;
+                if (!clearedEnglish.has(item.id)) {
+                    btn.onclick = () => selectEnglishItem(item);
+                } else {
+                    btn.disabled = true;
+                }
+                englishCol.appendChild(btn);
+            });
+
+            const matchesText = document.getElementById('matching-feedback-hint');
+            const continueBtn = document.getElementById('matching-next-btn');
+            
+            if (matchingCompletedCount === matchingPairsToWin) {
+                matchesText.textContent = "Board completed! Ready to proceed.";
+                matchesText.className = "text-green-600 font-extrabold";
+                continueBtn.disabled = false;
+                continueBtn.className = "w-full py-4 bg-magenta-800 hover:bg-magenta-900 text-white font-extrabold rounded-xl text-sm shadow cursor-pointer transition-all";
+                continueBtn.textContent = "Finish Exam & View Scorecard";
+            } else {
+                matchesText.textContent = "Find the matching pairs!";
+                matchesText.className = "text-magenta-800 font-bold";
+                continueBtn.disabled = true;
+                continueBtn.className = "w-full py-4 bg-slate-200 text-slate-400 font-extrabold rounded-xl text-sm cursor-not-allowed";
+                continueBtn.textContent = "Complete Board to Continue";
+            }
+        }
+
+        function getMatchItemClass(id, type) {
+            if (type === 'ar') {
+                if (clearedArabic.has(id)) {
+                    return "bg-green-100 border-green-500 text-green-800 opacity-60";
+                }
+                if (selectedArabic && selectedArabic.id === id) {
+                    return "bg-magenta-800 border-magenta-900 text-white scale-105 shadow-md";
+                }
+                return "bg-white border-magenta-200 text-magenta-950 hover:bg-magenta-50";
+            } else {
+                if (clearedEnglish.has(id)) {
+                    return "bg-green-100 border-green-500 text-green-800 opacity-60";
+                }
+                if (selectedEnglish && selectedEnglish.id === id) {
+                    return "bg-magenta-800 border-magenta-900 text-white scale-105 shadow-md";
+                }
+                return "bg-white border-magenta-200 text-magenta-950 hover:bg-magenta-50";
+            }
+        }
+
+        function selectArabicItem(item) {
+            selectedArabic = item;
+            checkMatchingPair();
+            renderMatchingBoard();
+        }
+
+        function selectEnglishItem(item) {
+            selectedEnglish = item;
+            checkMatchingPair();
+            renderMatchingBoard();
+        }
+
+        function checkMatchingPair() {
+            if (selectedArabic && selectedEnglish) {
+                if (selectedArabic.match === selectedEnglish.id) {
+                    playChime(true);
+                    clearedArabic.add(selectedArabic.id);
+                    clearedEnglish.add(selectedEnglish.id);
+                    matchingCompletedCount++;
+                    correctCount++; 
+                } else {
+                    playChime(false);
+                }
+                selectedArabic = null;
+                selectedEnglish = null;
+            }
+        }
+
+        function advanceFromMatching() {
+            document.getElementById('matching-screen').classList.add('hidden');
+            showResults();
+        }
+
+        // --- RESULTS EVALUATION DISPLAY ---
+        function showResults() {
+            const resultsScreen = document.getElementById('results-screen');
+            resultsScreen.className = "bg-white rounded-2xl shadow-sm border border-sand-200 p-6 md:p-8 space-y-6 block";
+
+            const totalExamMaxPoints = activeQuestions.length + matchingPairsToWin;
+            const scorePercent = Math.round((correctCount / totalExamMaxPoints) * 100);
+            
+            document.getElementById('final-percentage').textContent = `${scorePercent}%`;
+            document.getElementById('final-fraction').textContent = `${correctCount} / ${totalExamMaxPoints}`;
+
+            const assessment = document.getElementById('performance-assessment');
+            if (scorePercent === 100) {
+                assessment.textContent = "🏆 SubhanAllah! Perfect Score! We have completely mastered the absolute word-by-word grid of Surah Al-Fatiha. May Allah reward us!";
+            } else if (scorePercent >= 85) {
+                assessment.textContent = "🌿 Excellent! Our grasp of these verses is incredibly strong. Good job! May Allah reward us and keep increasing our knowledge!";
+            } else if (scorePercent >= 65) {
+                assessment.textContent = "📚 MashaAllah, a very strong effort! We have some minor items to lock in. Let's study our incorrect terms below and keep progressing.";
+            } else {
+                assessment.textContent = "⏳ Awww man, it's okay! May Allah reward us for trying, we'll get it next time! Let's review our notes and try the exam again.";
+            }
+
+            const reviewList = document.getElementById('review-list');
+            const reviewSection = document.getElementById('review-section');
+            reviewList.innerHTML = '';
+
+            if (incorrectAnswersLog.length === 0) {
+                reviewSection.classList.add('hidden');
+            } else {
+                reviewSection.classList.remove('hidden');
+                incorrectAnswersLog.forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = "p-3.5 rounded-xl bg-magenta-50 text-xs flex flex-col gap-1 border-l-4 border-magenta-700 shadow-sm";
+                    el.innerHTML = `
+                        <div class="flex justify-between"><span class="font-black text-magenta-950">Segment: "${item.prompt}"</span></div>
+                        <div><span class="text-red-600 font-bold">Your Response:</span> <span class="font-black">${item.yourAnswer.toUpperCase()}</span></div>
+                        <div><span class="text-green-700 font-bold">Correct in Our Notes:</span> <span class="font-extrabold">${item.correctAnswers}</span></div>
+                    `;
+                    reviewList.appendChild(el);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+```
